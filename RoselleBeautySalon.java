@@ -17,6 +17,13 @@ public class RoselleBeautySalon {
 
         String appointment = input.nextLine();
 
+        // Validate appointment time
+        if (!appointment.matches("([01][0-9]|2[0-3]):[0-5][0-9]")) {
+            System.out.println("Invalid appointment time.");
+            input.close();
+            return;
+        }
+
         for (int i = 0; i < bookedSlots.length; i++) {
             if (appointment.equals(bookedSlots[i])) {
                 isBooked = true;
